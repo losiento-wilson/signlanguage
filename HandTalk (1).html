@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandTalk – Learn ASL</title>
+<meta name="description" content="Learn American Sign Language step by step with your webcam: lessons for the alphabet, numbers and common words, live hand-shape feedback, and a sign-to-English translator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging coach — short sentences, big friendly buttons
+   IDEA: a picture-book phrasebook where every page has a mirror (your camera)
+   PICTURE: drawn hands in bold outline; the live camera with a glowing hand skeleton
+   COLOUR and TYPE: coral (alphabet), blue (numbers), teal (words) on warm paper; Nunito heavy
+   LAYOUT: header tabs; learn path as winding stepping stones; lessons full-screen with a footer bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f1,#12151c);--card:light-dark(#ffffff,#1b2029);--ink:light-dark(#1d2230,#eef1f6);--mute:light-dark(#646b7c,#9aa3b5);
+--line:light-dark(#e8e1d6,#2c3340);--soft:light-dark(#f3ede4,#222834);
+--c1:#ff6a45;--c2:#2f7cf6;--c3:#10a37c;--gold:#ffb703;--ok:#1aa96a;--bad:#e5484d;
+--okbg:light-dark(#dcf7e8,#173528);--badbg:light-dark(#fde3e3,#3a1f22);
+--arrow:#ff6a45;--face:#f6d0b1;--shirt:light-dark(#9fc2ff,#3d5f9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.btn{border:0;border-radius:16px;padding:14px 22px;min-height:48px;font-weight:900;font-size:16px;background:var(--c2);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c2) 70%,#000);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c2) 70%,#000)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.okb{background:var(--ok);box-shadow:0 4px 0 #0f7a4b}.btn.badb{background:var(--bad);box-shadow:0 4px 0 #a52a2e}
+.btn:disabled{background:var(--soft);color:var(--mute);box-shadow:0 4px 0 var(--line);cursor:default}
+.hand{width:100%;height:100%;display:block}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.hd{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;color:var(--c1);text-decoration:none;margin-right:auto}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px}
+nav.tabs a{padding:8px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:800;min-height:40px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.stats{display:flex;gap:10px}
+.chip{display:flex;align-items:center;gap:6px;font-weight:900;padding:6px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
+.chip svg{width:20px;height:20px}
+@media(max-width:640px){.brand span{display:none}.hd{gap:8px}nav.tabs a{padding:8px 10px}}
+</style>
+<header><div class="hd">
+  <a class="brand" href="#learn" aria-label="HandTalk home"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ff6a45"/><path d="M13 30V17M17 28V11M21 28V10M25 28V12M29 28V18M13 30Q20 36 29 28" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><span>HandTalk</span></a>
+  <nav class="tabs" aria-label="Main"><a href="#learn">Learn</a><a href="#translate">Translate</a><a href="#signs">Signs</a></nav>
+  <div class="stats">
+    <div class="chip" title="Day streak"><svg viewBox="0 0 24 24"><path d="M12 2C13 7 18 8 18 14A6 6 0 0 1 6 14C6 10 9 9 9 6C11 8 11 9 12 10C13 7 12 4 12 2Z" fill="#ff8a1f"/></svg><span id="streak">0</span></div>
+    <div class="chip" title="Total XP"><svg viewBox="0 0 24 24"><path d="M12 2L15 9L22 9.5L16.5 14L18.5 21L12 17L5.5 21L7.5 14L2 9.5L9 9Z" fill="var(--gold)"/></svg><span id="xp">0</span></div>
+  </div>
+</div></header>
+
+<!-- ===== LEARN ===== -->
+<style>
+main{max-width:1180px;margin:auto;padding:0 max(4vw,14px) 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 20px}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}
+.hero p{color:var(--mute);font-size:17px;max-width:52ch;margin:14px 0 20px}
+.goal{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;width:max-content;max-width:100%;margin-top:18px}
+.goal svg{width:54px;height:54px;flex:none}
+.goal b{display:block;font-size:17px}.goal small{color:var(--mute)}
+.art{position:relative;aspect-ratio:1.15;border-radius:32px;background:var(--c1);overflow:hidden}
+.art .h1{position:absolute;left:4%;bottom:-6%;width:52%;transform:rotate(-8deg)}
+.art .h2{position:absolute;right:3%;top:6%;width:44%;transform:rotate(10deg)}
+.art .bub{position:absolute;right:8%;bottom:12%;background:#fff;color:#1d2230;font-weight:900;font-size:clamp(18px,2.4vw,26px);padding:10px 18px;border-radius:20px 20px 4px 20px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.art .ring{position:absolute;border-radius:50%;border:3px dashed rgba(255,255,255,.45)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{max-width:440px;width:100%;order:-1}}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 8px}
+.track{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;box-shadow:0 4px 0 var(--line)}
+.track[aria-pressed=true]{border-color:var(--tc);box-shadow:0 4px 0 var(--tc)}
+.track .ic{grid-row:span 3;width:64px;height:64px;border-radius:18px;background:var(--tc);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900}
+.track h3{font-size:19px}.track small{color:var(--mute);line-height:1.3}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--tc,var(--ok));border-radius:9px;transition:width .4s}
+@media(max-width:820px){.tracks{grid-template-columns:1fr}}
+.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:30px 0 10px}
+.path h2{font-size:28px;margin-bottom:4px}
+.node{position:relative;display:flex;align-items:center;gap:16px;width:min(420px,100%)}
+.node .dot{flex:none;width:76px;height:70px;border-radius:50%;border:0;background:var(--tc);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--tc) 65%,#000);display:grid;place-items:center;font-weight:900;font-size:22px}
+.node .dot svg{width:34px;height:34px}
+.node.locked .dot{background:var(--soft);color:var(--mute);box-shadow:0 7px 0 var(--line);cursor:not-allowed}
+.node.next .dot{outline:5px solid color-mix(in srgb,var(--tc) 30%,transparent);outline-offset:4px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.node b{display:block;font-size:18px}.node small{color:var(--mute)}
+.node:nth-child(4n+2){transform:translateX(-70px)}.node:nth-child(4n){transform:translateX(70px)}
+@media(max-width:600px){.node:nth-child(4n+2),.node:nth-child(4n){transform:translateX(0)}}
+</style>
+<main id="v-learn" class="view">
+  <section class="hero">
+    <div>
+      <h1>Learn American Sign Language with your camera as your coach</h1>
+      <p>Short lessons teach one hand shape at a time. Sign in front of your webcam and HandTalk checks each finger, tells you what to fix, and cheers when you get it right.</p>
+      <button class="btn" id="continueBtn">Start learning</button>
+      <div class="goal"><svg viewBox="0 0 54 54" id="goalRing"></svg><div><b id="goalTxt">0 / 30 XP today</b><small>Daily goal · finish 2–3 lessons</small></div></div>
+    </div>
+    <div class="art" id="heroArt"></div>
+  </section>
+  <h2 style="font-size:24px;margin:18px 0 10px">Choose what to learn</h2>
+  <div class="tracks" id="tracks"></div>
+  <section class="path" id="path"></section>
+</main>
+
+<!-- ===== CAMERA STAGE (shared) ===== -->
+<style>
+.stage{position:relative;aspect-ratio:4/3;background:#0e1219;border-radius:22px;overflow:hidden;width:100%}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.stage .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#dfe6f3;padding:20px;font-weight:800}
+.stage .msg .btn{margin-top:12px}
+.stage .hold{position:absolute;right:12px;top:12px;width:58px;height:58px}
+.stage .tag{position:absolute;left:12px;top:12px;background:rgba(10,14,20,.7);color:#fff;font-weight:900;padding:6px 12px;border-radius:12px;font-size:15px}
+.spin{width:38px;height:38px;border:4px solid #ffffff33;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.checks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--soft);font-weight:800}
+.checks li svg{width:22px;height:22px;flex:none}
+.checks li.ok{background:var(--okbg)}
+.hintline{margin-top:10px;font-weight:900;color:var(--c1);min-height:1.5em}
+</style>
+<div id="stageTpl" class="stage hidden"><video playsinline muted></video><canvas></canvas><div class="tag hidden"></div><svg class="hold hidden" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="rgba(10,14,20,.6)" stroke="#ffffff33" stroke-width="6"/><circle class="arc" cx="29" cy="29" r="24" fill="none" stroke="#1aa96a" stroke-width="6" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151" transform="rotate(-90 29 29)"/></svg><div class="msg"></div></div>
+
+<!-- ===== LESSON ===== -->
+<style>
+#lesson{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.ltop{display:flex;align-items:center;gap:14px;max-width:1000px;width:100%;margin:0 auto;padding:14px max(4vw,14px)}
+.x{width:44px;height:44px;border:0;background:none;border-radius:12px;color:var(--mute);flex:none}.x svg{width:26px;height:26px}
+.lbar{flex:1;height:16px;border-radius:10px;background:var(--soft);overflow:hidden}.lbar i{display:block;height:100%;width:0;background:var(--ok);border-radius:10px;transition:width .35s}
+.lxp{font-weight:900;color:var(--gold);flex:none}
+.lbody{flex:1;overflow:auto;padding:8px max(4vw,14px) 24px}
+.ex{max-width:1000px;margin:0 auto}
+.ex h2{font-size:clamp(24px,3vw,32px);margin:6px 0 16px}
+.kicker{font-weight:900;color:var(--c3);font-size:15px;margin-bottom:2px}
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.pic{background:var(--card);border:2px solid var(--line);border-radius:26px;aspect-ratio:1;display:grid;place-items:center;padding:6%;position:relative}
+.pic .big{position:absolute;left:16px;top:10px;font-size:40px;font-weight:900;color:var(--tc,var(--c1))}
+.learn p{font-size:19px;margin:0 0 12px}
+.tip{background:var(--soft);border-radius:14px;padding:12px 14px;color:var(--mute);font-weight:700}
+.camrow{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.ref{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
+.ref .pic{border:0;padding:0;aspect-ratio:1.1}
+.ref h3{font-size:18px;margin-bottom:4px}.ref p{margin:6px 0 0;color:var(--mute);font-weight:700}
+.refhide{display:grid;place-items:center;aspect-ratio:1.1;border-radius:16px;background:var(--soft);color:var(--mute);text-align:center;padding:16px}
+@media(max-width:760px){.learn,.camrow{grid-template-columns:1fr}.learn .pic{max-width:340px;width:100%;margin:auto}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:16px;font-weight:900;font-size:20px;box-shadow:0 4px 0 var(--line);min-height:64px}
+.opt.pic4{aspect-ratio:1;padding:10px}
+.opts:has(.pic4){max-width:440px}
+.opt[aria-pressed=true]{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,var(--card));box-shadow:0 4px 0 var(--c2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qpic{width:min(300px,70vw);margin-bottom:18px}
+.letters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.letters span{width:52px;height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:28px;font-weight:900}
+.letters span.cur{border-color:var(--c2);box-shadow:0 4px 0 var(--c2)}.letters span.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.lfoot{border-top:2px solid var(--line);background:var(--bg)}
+.lfoot.ok{background:var(--okbg);border-color:transparent}.lfoot.bad{background:var(--badbg);border-color:transparent}
+.lf{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:16px max(4vw,14px);flex-wrap:wrap}
+.lf .fb{flex:1;min-width:200px}
+.lf .fb b{font-size:20px;display:block}.lfoot.ok .fb b{color:var(--ok)}.lfoot.bad .fb b{color:var(--bad)}
+.done{text-align:center;padding-top:6vh}
+.done .medal{width:150px;height:150px;margin:0 auto 18px}
+.done .sum{display:flex;gap:14px;justify-content:center;margin:24px 0;flex-wrap:wrap}
+.done .sum div{border:2px solid var(--line);border-radius:18px;padding:12px 22px;min-width:130px;background:var(--card)}
+.done .sum b{display:block;font-size:28px}
+</style>
+<div id="lesson" class="hidden" role="dialog" aria-modal="true" aria-label="Lesson">
+  <div class="ltop"><button class="x" id="quit" aria-label="Quit lesson"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="lbar"><i id="lbar"></i></div><div class="lxp" id="lxp"></div></div>
+  <div class="lbody"><div class="ex" id="ex"></div></div>
+  <div class="lfoot" id="lfoot"><div class="lf"><div class="fb" id="fb"></div><button class="btn ghost hidden" id="skipBtn">Skip</button><button class="btn" id="mainBtn">Continue</button></div></div>
+</div>
+
+<!-- ===== TRANSLATE ===== -->
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:26px 0}
+.tr h1{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.tr .lead{color:var(--mute);margin:0 0 16px}
+.seg{display:inline-flex;background:var(--soft);padding:4px;border-radius:14px;gap:4px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:10px;font-weight:900;color:var(--mute);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.tog{display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--c3)}
+.out{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;min-height:190px;display:flex;flex-direction:column}
+.out .txt{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.25;flex:1;word-break:break-word}
+.out .txt:empty::before{content:'Your words appear here';color:var(--mute);font-weight:700;font-size:20px}
+.out .txt .caret{display:inline-block;width:3px;height:1em;background:var(--c2);vertical-align:-.12em;animation:bl 1s steps(1) infinite;margin-left:2px}
+@keyframes bl{50%{opacity:0}}
+.seeing{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:800;margin-top:10px}
+.seeing b{font-size:24px;color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{padding:10px 16px;min-height:44px}
+.how{margin-top:18px;color:var(--mute);font-weight:700}
+.how ul{padding-left:20px;margin:6px 0}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wlist span{background:var(--soft);padding:4px 10px;border-radius:10px;font-weight:800;color:var(--ink);font-size:14px}
+@media(max-width:860px){.tr{grid-template-columns:1fr}}
+</style>
+<main id="v-translate" class="view hidden">
+  <div class="tr">
+    <div>
+      <h1>Sign to English</h1>
+      <p class="lead">Fingerspell letters or numbers, or use a word sign. HandTalk writes it down as you go.</p>
+      <div id="trStage"></div>
+    </div>
+    <div>
+      <div class="ctrl">
+        <div class="seg" role="group" aria-label="Spelling mode"><button id="mLet" aria-pressed="true">Letters</button><button id="mNum" aria-pressed="false">Numbers</button></div>
+        <label class="tog"><input type="checkbox" id="wordsOn" checked> Word signs</label>
+      </div>
+      <div class="out"><div class="txt" id="trText"></div>
+        <div class="seeing">Seeing: <b id="seeing">–</b></div></div>
+      <div class="acts">
+        <button class="btn ghost" id="aSpace">Space</button><button class="btn ghost" id="aDel">Delete</button><button class="btn ghost" id="aClear">Clear</button><button class="btn ghost" id="aCopy">Copy</button><button class="btn" id="aSpeak">Speak aloud</button>
+      </div>
+      <div class="how"><b style="color:var(--ink)">Tips for good results</b>
+        <ul><li>Hold each letter still for about half a second.</li><li>For double letters, bounce your hand slightly between them.</li><li>Drop your hand out of view for a second to add a space.</li><li>Face a light source; keep your whole hand inside the frame.</li></ul>
+        Word signs it understands:<div class="wlist" id="wlist"></div></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== SIGNS ===== -->
+<style>
+.sh{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap;padding:30px 0 16px}
+.sh h1{font-size:clamp(30px,4vw,44px)}
+.search{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;font:inherit;font-size:16px;min-height:44px;width:min(260px,100%);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sc{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px;box-shadow:0 4px 0 var(--line);text-align:center}
+.sc .pic{border:0;padding:0;aspect-ratio:1.05}
+.sc b{display:block;font-size:18px;margin-top:4px}
+#modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.55);display:grid;place-items:center;padding:16px}
+#modal .box{background:var(--bg);border-radius:26px;max-width:720px;width:100%;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;position:relative;max-height:92vh;overflow:auto}
+#modal .x{position:absolute;right:10px;top:10px}
+#modal h2{font-size:40px;margin-bottom:8px}
+@media(max-width:600px){#modal .box{grid-template-columns:1fr}}
+</style>
+<main id="v-signs" class="view hidden">
+  <div class="sh"><div><h1>Sign dictionary</h1><p style="color:var(--mute);margin:8px 0 0">Every sign in the course. Tap one to see how it's made and practise it.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" id="sFilter" role="group" aria-label="Filter"></div><input class="search" id="sSearch" placeholder="Search signs" aria-label="Search signs"></div></div>
+  <div class="grid" id="sGrid"></div>
+</main>
+<div id="modal" class="hidden"><div class="box" id="mbox"></div></div>
+
+<script>
+/* ===== Sign data + illustrations ===== */
+const SKIN = '#f3c29b', LINE = '#7a4b2e', NAIL = '#fbe4d2', CREASE = '#c98a62';
+
+// Finger geometry (right hand, palm toward viewer, thumb on viewer's left)
+const FB = { I: [70, 112], M: [92, 106], R: [113, 108], P: [132, 118] };
+const FW = { I: 17, M: 18, R: 17, P: 14 };
+const FL = { I: 70, M: 78, R: 72, P: 56 };
+const TB = [66, 170]; // thumb base
+
+function tube(d, w) {
+  return `<path d="${d}" fill="none" stroke="${LINE}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/>` +
+         `<path d="${d}" fill="none" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+const rad = a => a * Math.PI / 180;
+
+function finger(k, mode, a = 0, tp) {
+  const [x, y] = FB[k], w = FW[k], L = FL[k];
+  if (mode === 'ext' || mode === 'cross') {
+    const ex = x + Math.sin(rad(a)) * L, ey = y - Math.cos(rad(a)) * L;
+    const jx = x + Math.sin(rad(a)) * L * .55, jy = y - Math.cos(rad(a)) * L * .55;
+    return tube(`M${x} ${y + 6}L${ex.toFixed(1)} ${ey.toFixed(1)}`, w) +
+      `<path d="M${(jx - w * .3).toFixed(1)} ${jy.toFixed(1)}h${(w * .6).toFixed(1)}" stroke="${CREASE}" stroke-width="1.5" stroke-linecap="round"/>`;
+  }
+  if (mode === 'fold') {
+    return tube(`M${x} ${y - 2}L${x + 1} ${y + 26}`, w) +
+      `<ellipse cx="${x + 1}" cy="${y + 24}" rx="${w * .32}" ry="${w * .26}" fill="${NAIL}" stroke="${CREASE}" stroke-width="1"/>`;
+  }
+  if (mode === 'hook') {
+    return tube(`M${x} ${y + 4}L${x} ${y - 34}Q${x + 2} ${y - 46} ${x + 6} ${y - 30}L${x + 6} ${y - 18}`, w);
+  }
+  if (mode === 'bent') { // fingertips folded down onto thumb (E)
+    return tube(`M${x} ${y + 2}L${x} ${y - 14}Q${x} ${y - 22} ${x + 1} ${y + 10}`, w) +
+      `<ellipse cx="${x + 1}" cy="${y + 8}" rx="${w * .3}" ry="${w * .24}" fill="${NAIL}" stroke="${CREASE}" stroke-width="1"/>`;
+  }
+  if (mode === 'to') { // curve to meet thumb tip
+    const [px, py] = tp;
+    return tube(`M${x} ${y + 4}Q${x + (px - x) * .2} ${y - 40} ${px} ${py}`, w);
+  }
+  return '';
+}
+
+function thumb(mode, tp) {
+  const [bx, by] = TB, w = 19;
+  const P = {
+    out: `M${bx} ${by}Q${44} ${150} ${20} ${118}`,
+    side: `M${bx} ${by}Q${50} ${140} ${52} ${108}`,
+    across: `M${bx} ${by}Q${80} ${146} ${116} ${146}`,
+    over: `M${bx} ${by}Q${68} ${140} ${120} ${136}`,
+    hold: `M${bx} ${by}Q${86} ${150} ${128} ${144}`,
+    under: `M${bx} ${by}Q${74} ${140} ${118} ${134}`,
+    between: `M${bx} ${by}Q${64} ${120} ${82} ${96}`,
+    parallel: `M${bx} ${by}Q${46} ${140} ${44} ${96}`,
+    tuckT: `M${bx} ${by}Q${70} ${136} ${82} ${110}`,
+    tuckN: `M${bx} ${by}Q${80} ${140} ${103} ${108}`,
+    tuckM: `M${bx} ${by}Q${90} ${145} ${123} ${114}`,
+  };
+  if (mode === 'to') return tube(`M${bx} ${by}Q${tp[0] - 26} ${(by + tp[1]) / 2} ${tp[0]} ${tp[1]}`, w);
+  return P[mode] ? tube(P[mode], w) : '';
+}
+
+const ARROW = (d, extra = '') => `<path d="${d}" fill="none" stroke="var(--arrow)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)" ${extra}/>`;
+const DEFS = `<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arrow)"/></marker></defs>`;
+
+// spec: {I,M,R,P: mode, T: thumb mode, a:{I:deg...}, tp:[x,y], rot, motion}
+function handG(s) {
+  const a = Object.assign({ I: -5, M: 0, R: 5, P: 10 }, s.a || {});
+  const tuck = /^tuck|under|across|hold/.test(s.T);
+  let g = '';
+  g += `<path d="M76 186h50v40h-50z" fill="${SKIN}" stroke="${LINE}" stroke-width="2.5"/>`;
+  g += `<path d="M58 126Q56 104 78 102L128 104Q148 108 146 132L142 176Q138 196 110 198L86 198Q62 196 58 172Z" fill="${SKIN}" stroke="${LINE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g += `<path d="M80 176Q96 164 104 136" fill="none" stroke="${CREASE}" stroke-width="1.6" stroke-linecap="round"/>`;
+  if (tuck) g += thumb(s.T, s.tp);
+  const order = s.M === 'cross' ? ['P', 'R', 'M', 'I'] : ['P', 'R', 'M', 'I'];
+  let crossTop = '';
+  for (const k of order) {
+    const mode = s[k] || 'fold';
+    if (s.M === 'cross' && k === 'M') { crossTop = finger('M', 'ext', -14); continue; }
+    g += finger(k, mode, mode === 'cross' ? 10 : a[k], s.tp);
+  }
+  g += crossTop;
+  if (!tuck) g += thumb(s.T, s.tp);
+  const rot = s.rot ? `transform="rotate(${s.rot} 100 140)"` : '';
+  return `<g ${rot}>${g}</g>`;
+}
+
+function handSVG(s) {
+  let extra = '';
+  if (s.motion === 'J') extra = ARROW('M162 58Q182 120 160 150Q140 168 124 150');
+  if (s.motion === 'Z') extra = ARROW('M40 30H110L44 80H116', 'stroke-width="4"');
+  return `<svg viewBox="0 0 200 230" class="hand" role="img" aria-label="Hand shape">${DEFS}${handG(s)}${extra}</svg>`;
+}
+
+// Side-view hand for C / O / flat-O
+function profileG(kind) {
+  let g = `<path d="M78 228V170Q74 140 84 122L120 118Q130 140 126 170V228" fill="${SKIN}" stroke="${LINE}" stroke-width="2.5"/>`;
+  if (kind === 'C') {
+    g += tube('M104 122C100 64 168 56 170 104', 22) + tube('M100 128C100 74 160 70 162 108', 18);
+    g += tube('M90 174C126 186 168 170 166 146', 20);
+  } else if (kind === 'O') {
+    g += tube('M104 122C100 70 160 66 158 128', 22) + tube('M100 128C100 80 152 80 150 128', 18);
+    g += tube('M90 172C122 184 156 168 154 136', 20);
+  } else { // flat O
+    g += tube('M106 124L162 150', 22) + tube('M102 130L156 154', 18);
+    g += tube('M92 172Q126 168 158 156', 20);
+  }
+  return g;
+}
+const profileSVG = k => `<svg viewBox="0 0 200 230" class="hand" role="img" aria-label="Hand shape">${profileG(k)}</svg>`;
+
+// Scenes for word signs: simple person + hand(s) + arrows
+function scene(parts) {
+  const head = `<circle cx="150" cy="78" r="44" fill="var(--face)" stroke="${LINE}" stroke-width="2.5"/>
+    <circle cx="136" cy="72" r="3.5" fill="${LINE}"/><circle cx="164" cy="72" r="3.5" fill="${LINE}"/>
+    <path d="M138 98Q150 106 162 98" fill="none" stroke="${LINE}" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M60 300Q64 150 150 140Q236 150 240 300" fill="var(--shirt)" stroke="${LINE}" stroke-width="2.5"/>`;
+  const hands = parts.hands.map(h => {
+    const inner = h.profile ? profileG(h.profile) : handG(h);
+    return `<g transform="translate(${h.x} ${h.y}) rotate(${h.r || 0}) scale(${(h.flip ? -1 : 1) * (h.s || .5)} ${h.s || .5}) translate(-100 -140)">${inner}</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 300 260" class="hand scene" role="img" aria-label="Sign illustration">${DEFS}${head}${hands}${(parts.arrows || []).map(a => ARROW(a)).join('')}</svg>`;
+}
+
+/* ----- Sign catalogue ----- */
+const S = {};
+const add = (id, label, track, desc, draw, extra = {}) => S[id] = Object.assign({ id, label, track, desc, draw }, extra);
+const F4 = m => ({ I: m, M: m, R: m, P: m });
+
+// Alphabet
+add('A', 'A', 'abc', 'Make a fist. Rest your thumb straight up against the side of your index finger.', { ...F4('fold'), T: 'side' });
+add('B', 'B', 'abc', 'Hold all four fingers straight up and together. Fold your thumb across your palm.', { ...F4('ext'), T: 'across' });
+add('C', 'C', 'abc', 'Curve your fingers and thumb as if holding a cup, making the shape of a C.', { profile: 'C' });
+add('D', 'D', 'abc', 'Point your index finger up. Curve your other fingers to touch the tip of your thumb.', { I: 'ext', M: 'to', R: 'to', P: 'to', T: 'to', tp: [104, 140] });
+add('E', 'E', 'abc', 'Bend all four fingertips down so they rest on your thumb, which is tucked across your palm.', { ...F4('bent'), T: 'under' });
+add('F', 'F', 'abc', 'Touch your index fingertip to your thumb tip. Keep the other three fingers up and spread.', { I: 'to', M: 'ext', R: 'ext', P: 'ext', T: 'to', tp: [52, 100], a: { M: -2, R: 8, P: 18 } });
+add('G', 'G', 'abc', 'Point your index finger sideways with your thumb parallel above it. Curl your other fingers.', { I: 'ext', T: 'parallel', rot: 90 });
+add('H', 'H', 'abc', 'Point your index and middle fingers sideways, held together. Curl the rest.', { I: 'ext', M: 'ext', T: 'across', rot: 90, a: { I: -2, M: -2 } });
+add('I', 'I', 'abc', 'Raise your pinky straight up. Curl the other fingers with your thumb across them.', { P: 'ext', T: 'over' });
+add('J', 'J', 'abc', 'Make the letter I, then draw a J in the air with your pinky: move down and curve toward you.', { P: 'ext', T: 'over', motion: 'J' });
+add('K', 'K', 'abc', 'Index finger up, middle finger angled out, and thumb tip touching between them.', { I: 'ext', M: 'ext', T: 'between', a: { I: -10, M: 18 } });
+add('L', 'L', 'abc', 'Point your index finger up and your thumb out to the side, making an L.', { I: 'ext', T: 'out' });
+add('M', 'M', 'abc', 'Fold your index, middle and ring fingers down over your thumb.', { ...F4('fold'), T: 'tuckM' });
+add('N', 'N', 'abc', 'Fold your index and middle fingers down over your thumb.', { ...F4('fold'), T: 'tuckN' });
+add('O', 'O', 'abc', 'Curve all your fingers to meet your thumb tip, making a round O.', { profile: 'O' });
+add('P', 'P', 'abc', 'Make a K, then tip your hand so the fingers point down.', { I: 'ext', M: 'ext', T: 'between', a: { I: -10, M: 18 }, rot: 150 });
+add('Q', 'Q', 'abc', 'Make a G, then tip your hand so the index finger and thumb point down.', { I: 'ext', T: 'parallel', rot: 170 });
+add('R', 'R', 'abc', 'Cross your middle finger over your index finger, both pointing up.', { I: 'cross', M: 'cross', T: 'across' });
+add('S', 'S', 'abc', 'Make a fist with your thumb wrapped across the front of your fingers.', { ...F4('fold'), T: 'over' });
+add('T', 'T', 'abc', 'Make a fist and tuck your thumb between your index and middle fingers.', { ...F4('fold'), T: 'tuckT' });
+add('U', 'U', 'abc', 'Hold your index and middle fingers straight up, together.', { I: 'ext', M: 'ext', T: 'across', a: { I: -1, M: 1 } });
+add('V', 'V', 'abc', 'Hold your index and middle fingers up and spread apart in a V.', { I: 'ext', M: 'ext', T: 'across', a: { I: -14, M: 12 } });
+add('W', 'W', 'abc', 'Hold your index, middle and ring fingers up and spread. Your thumb holds your pinky down.', { I: 'ext', M: 'ext', R: 'ext', T: 'hold', a: { I: -14, M: 0, R: 14 } });
+add('X', 'X', 'abc', 'Raise your index finger and bend it into a hook. Curl the other fingers.', { I: 'hook', T: 'over' });
+add('Y', 'Y', 'abc', 'Stick out your thumb and pinky. Curl the three middle fingers.', { P: 'ext', T: 'out', a: { P: 22 } });
+add('Z', 'Z', 'abc', 'Point your index finger and draw a Z in the air.', { I: 'ext', T: 'over', motion: 'Z' });
+
+// Numbers
+const NUM_TIP = 'For 1–5, ASL signers usually face the palm toward themselves; the checker accepts either way.';
+add('n0', '0', 'num', 'Curve all your fingers to meet your thumb, making an O.', { profile: 'O' });
+add('n1', '1', 'num', 'Point your index finger up. Curl the other fingers with your thumb across them.', { I: 'ext', T: 'over' }, { tip: NUM_TIP });
+add('n2', '2', 'num', 'Hold your index and middle fingers up, spread apart.', { I: 'ext', M: 'ext', T: 'across', a: { I: -14, M: 12 } }, { tip: NUM_TIP });
+add('n3', '3', 'num', 'Thumb, index and middle finger out. Curl the ring and pinky.', { I: 'ext', M: 'ext', T: 'out', a: { I: -12, M: 8 } }, { tip: NUM_TIP });
+add('n4', '4', 'num', 'Hold four fingers up and spread. Fold your thumb across your palm.', { ...F4('ext'), T: 'across', a: { I: -16, M: -4, R: 8, P: 20 } }, { tip: NUM_TIP });
+add('n5', '5', 'num', 'Spread all five fingers wide, thumb included.', { ...F4('ext'), T: 'out', a: { I: -16, M: -4, R: 8, P: 20 } }, { tip: NUM_TIP });
+add('n6', '6', 'num', 'Touch your thumb to your pinky tip. Keep the other three fingers up and spread.', { I: 'ext', M: 'ext', R: 'ext', P: 'to', T: 'to', tp: [118, 140], a: { I: -14, M: 0, R: 12 } });
+add('n7', '7', 'num', 'Touch your thumb to your ring finger tip. Keep the other fingers up.', { I: 'ext', M: 'ext', R: 'to', P: 'ext', T: 'to', tp: [104, 132], a: { I: -14, M: -2, P: 18 } });
+add('n8', '8', 'num', 'Touch your thumb to your middle finger tip. Keep the other fingers up.', { I: 'ext', M: 'to', R: 'ext', P: 'ext', T: 'to', tp: [90, 128], a: { I: -16, R: 10, P: 20 } });
+add('n9', '9', 'num', 'Touch your thumb to your index finger tip. Keep the other three fingers up.', { I: 'to', M: 'ext', R: 'ext', P: 'ext', T: 'to', tp: [52, 100], a: { M: -2, R: 8, P: 18 } });
+
+// Words
+add('hello', 'Hello', 'words', 'Hold a flat hand at the side of your forehead like a salute, then move it outward.', { scene: { hands: [{ ...F4('ext'), T: 'across', x: 96, y: 52, r: -20, s: .42 }], arrows: ['M70 40Q50 30 22 40'] } }, { tip: 'Keep your hand flat and sweep it out to the side.' });
+add('thanks', 'Thank you', 'words', 'Touch the fingertips of a flat hand to your chin, then move your hand forward and down.', { scene: { hands: [{ ...F4('ext'), T: 'across', x: 132, y: 136, r: 10, s: .42 }], arrows: ['M108 150Q90 190 70 206'] } }, { tip: 'Move toward the camera and down.' });
+add('please', 'Please', 'words', 'Place a flat hand on your chest and rub it in a circle.', { scene: { hands: [{ ...F4('ext'), T: 'across', x: 150, y: 206, r: 0, s: .38 }], arrows: ['M196 196A40 30 0 1 1 186 176'] } }, { tip: 'Make a clear circle, a hand-width across.' });
+add('sorry', 'Sorry', 'words', 'Place a fist (the A shape) on your chest and rub it in a circle.', { scene: { hands: [{ ...F4('fold'), T: 'side', x: 150, y: 206, s: .38 }], arrows: ['M196 196A40 30 0 1 1 186 176'] } }, { tip: 'Same circle as Please, but with a fist.' });
+add('ily', 'I love you', 'words', 'Stick out your thumb, index finger and pinky. Keep your middle and ring fingers down.', { I: 'ext', P: 'ext', T: 'out', a: { I: -8, P: 18 } });
+add('yes', 'Yes', 'words', 'Make an S fist and nod it up and down, like a head nodding.', { scene: { hands: [{ ...F4('fold'), T: 'over', x: 84, y: 180, s: .42 }], arrows: ['M40 150V200', 'M40 200V150'] } }, { tip: 'Bend at the wrist, two or three nods.' });
+add('no', 'No', 'words', 'Snap your index and middle fingers down onto your thumb, twice.', { scene: { hands: [{ I: 'ext', M: 'ext', T: 'out', a: { I: 20, M: 26 }, x: 84, y: 180, s: .42, r: 20 }], arrows: ['M30 120Q20 150 50 160'] } }, { tip: 'Open and close: fingers apart, then pinched to the thumb.' });
+add('help', 'Help', 'words', 'Rest a thumbs-up fist on your other flat palm, then lift both hands up together.', { scene: { hands: [{ ...F4('ext'), T: 'across', x: 120, y: 230, r: 90, s: .4 }, { ...F4('fold'), T: 'side', x: 120, y: 176, s: .38 }], arrows: ['M56 230V170'] } }, { tip: 'Both hands in view: thumbs-up hand on top of the flat hand.' });
+add('stop', 'Stop', 'words', 'Hold one hand flat, palm up. Chop the edge of your other flat hand down onto it.', { scene: { hands: [{ ...F4('ext'), T: 'across', x: 130, y: 232, r: 90, s: .4 }, { ...F4('ext'), T: 'across', x: 130, y: 150, r: 0, s: .36 }], arrows: ['M70 140V200'] } }, { tip: 'Both hands in view. Start high and chop down fast.' });
+add('more', 'More', 'words', 'Shape both hands into a flat O and tap the fingertips together a couple of times.', { scene: { hands: [{ profile: 'flat', x: 104, y: 200, s: .42 }, { profile: 'flat', x: 196, y: 200, s: .42, r: 0, flip: 1 }], arrows: ['M60 140H96', 'M240 140H204'] } }, { tip: 'Both hands in view, fingertips meeting in the middle.' });
+add('water', 'Water', 'words', 'Make a W with your hand and tap your index finger against your chin twice.', { scene: { hands: [{ I: 'ext', M: 'ext', R: 'ext', T: 'hold', a: { I: -14, M: 0, R: 14 }, x: 126, y: 142, s: .38, r: -10 }], arrows: ['M84 112Q70 126 84 140'] } }, { tip: 'Small taps near your chin.' });
+add('eat', 'Eat', 'words', 'Bunch your fingertips together with your thumb (a flat O) and tap them to your lips.', { scene: { hands: [{ profile: 'flat', x: 104, y: 120, s: .42 }], arrows: ['M60 92Q48 110 60 128'] } }, { tip: 'Small taps toward your mouth.' });
+add('name', 'Name', 'words', 'Make H shapes with both hands. Tap the middle finger of one across the other, twice, like an X.', { scene: { hands: [{ I: 'ext', M: 'ext', T: 'across', x: 118, y: 200, r: 70, s: .38 }, { I: 'ext', M: 'ext', T: 'across', x: 160, y: 186, r: -70, s: .38 }], arrows: ['M140 120V150'] } }, { tip: 'Both hands in view, fingers crossing.' });
+
+function signSVG(id) {
+  const d = S[id].draw;
+  if (d.profile) return profileSVG(d.profile);
+  if (d.scene) return scene(d.scene);
+  return handSVG(d);
+}
+
+/* ----- Course ----- */
+const TRACKS = [
+  { id: 'abc', name: 'Alphabet', blurb: 'Fingerspell all 26 letters, then spell real words.', color: 'var(--c1)', lessons: [
+    { id: 'abc1', name: 'A to E', signs: ['A', 'B', 'C', 'D', 'E'] },
+    { id: 'abc2', name: 'F to J', signs: ['F', 'G', 'H', 'I', 'J'] },
+    { id: 'abc3', name: 'K to O', signs: ['K', 'L', 'M', 'N', 'O'] },
+    { id: 'abc4', name: 'P to T', signs: ['P', 'Q', 'R', 'S', 'T'] },
+    { id: 'abc5', name: 'U to Z', signs: ['U', 'V', 'W', 'X', 'Y', 'Z'] },
+    { id: 'abc6', name: 'Spell words', review: true, spell: ['HI', 'BYE', 'CAT', 'YES', 'FUN', 'LOVE', 'BOX', 'SUN'] },
+  ] },
+  { id: 'num', name: 'Numbers', blurb: 'Count from 0 to 9 and sign longer numbers.', color: 'var(--c2)', lessons: [
+    { id: 'num1', name: '0 to 4', signs: ['n0', 'n1', 'n2', 'n3', 'n4'] },
+    { id: 'num2', name: '5 to 9', signs: ['n5', 'n6', 'n7', 'n8', 'n9'] },
+    { id: 'num3', name: 'Phone & years', review: true, spell: ['2026', '911', '48', '1357', '690'] },
+  ] },
+  { id: 'words', name: 'Common words', blurb: 'Everyday words and phrases, with movement.', color: 'var(--c3)', lessons: [
+    { id: 'w1', name: 'Greetings', signs: ['hello', 'thanks', 'please', 'sorry', 'ily'] },
+    { id: 'w2', name: 'Answers', signs: ['yes', 'no', 'help', 'stop'] },
+    { id: 'w3', name: 'Everyday needs', signs: ['more', 'water', 'eat', 'name'] },
+    { id: 'w4', name: 'Word review', review: true, signs: ['hello', 'thanks', 'please', 'sorry', 'ily', 'yes', 'no', 'help', 'stop', 'more', 'water', 'eat', 'name'] },
+  ] },
+];
+const charToSign = ch => /[0-9]/.test(ch) ? 'n' + ch : ch;
+
+/* ===== Hand-shape recognition (MediaPipe 21 landmarks) ===== */
+const Rec = (() => {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const len = a => Math.hypot(a[0], a[1], a[2]);
+  const dist = (a, b) => len(sub(a, b));
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const ang = (a, b) => { const c = dot(a, b) / ((len(a) * len(b)) || 1); return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI; };
+  const bend = (a, j, b) => 180 - ang(sub(a, j), sub(b, j));
+  const FING = { I: [5, 6, 7, 8], M: [9, 10, 11, 12], R: [13, 14, 15, 16], P: [17, 18, 19, 20] };
+  const NAME = { I: 'index', M: 'middle', R: 'ring', P: 'pinky' };
+
+  // world: 21 points in metres (hand-centred); img: 21 normalised image points; aspect = width/height
+  function features(world, img, aspect, label) {
+    const w = world.map(p => [p.x, p.y, p.z]);
+    const im = img.map(p => [p.x * aspect, p.y, 0]);
+    const palm = dist(w[0], w[9]) || 1;
+    const ax = sub(w[17], w[5]), ay = sub(w[9], w[0]);
+    const lat = p => dot(sub(p, w[5]), ax) / dot(ax, ax);   // 0 at index knuckle, 1 at pinky knuckle
+    const up = p => dot(sub(p, w[0]), ay) / dot(ay, ay);    // 0 at wrist, 1 at middle knuckle
+    const f = { w, im, palm, lat, up, label, fg: {} };
+    for (const k in FING) {
+      const [m, p, d, t] = FING[k];
+      const mcp = bend(w[0], w[m], w[p]), pip = bend(w[m], w[p], w[d]), dip = bend(w[p], w[d], w[t]);
+      const r = dist(w[t], w[0]) / dist(w[m], w[0]);
+      f.fg[k] = { mcp, pip, dip, r,
+        ext: pip + dip < 65 && mcp < 60 && r > 1.45,
+        fold: mcp > 40 && (pip + dip > 90 || r < 1.28),
+        hook: mcp < 55 && pip > 50 && r > 1.0 && r < 1.75 };
+    }
+    // Palm normal oriented toward the palm side (where folded fingertips go)
+    let n = cross(sub(w[5], w[0]), sub(w[17], w[0]));
+    n = n.map(v => v / (len(n) || 1));
+    const thumbSideRef = sub(w[2], w[5]);
+    // Orient using the thumb: its base sits slightly palm-side of the index/pinky line in all ASL hand shapes we use
+    if (dot(thumbSideRef, n) < 0) n = n.map(v => -v);
+    const depth = p => dot(sub(p, w[0]), n) / palm;
+    const tb = bend(w[1], w[2], w[3]) + bend(w[2], w[3], w[4]);
+    f.t = { lat: lat(w[4]), up: up(w[4]), away: dist(w[4], w[5]) / palm, bend: tb,
+      over: depth(w[4]) > Math.max(depth(w[6]), depth(w[10])) - 0.05 };
+    f.touch = i => dist(w[4], w[i]) / palm;
+    f.spreadIM = ang(sub(w[8], w[5]), sub(w[12], w[9]));
+    f.spreadIP = ang(sub(w[8], w[5]), sub(w[20], w[17]));
+    f.crossed = lat(w[8]) > lat(w[12]) + 0.05;
+    const di = [im[8][0] - im[5][0], im[8][1] - im[5][1]], dl = Math.hypot(di[0], di[1]) || 1;
+    f.idxUp = di[1] < -0.55 * dl; f.idxDown = di[1] > 0.45 * dl; f.idxSide = Math.abs(di[0]) > 0.7 * dl;
+    f.size = Math.hypot(im[9][0] - im[0][0], im[9][1] - im[0][1]) || 0.1;
+    f.c = [(im[0][0] + im[9][0]) / 2, (im[0][1] + im[9][1]) / 2];
+    // Shape flags used by word detectors
+    const g = f.fg;
+    f.flat = g.I.ext && g.M.ext && g.R.ext && g.P.ext;
+    f.fist = g.I.fold && g.M.fold && g.R.fold && g.P.fold;
+    f.oShape = f.touch(8) < 0.5 && f.touch(12) < 0.6 && !(g.I.ext && g.M.ext);
+    f.hShape = g.I.ext && g.M.ext && g.R.fold && g.P.fold && f.spreadIM < 22;
+    f.wShape = g.I.ext && g.M.ext && g.R.ext && !g.P.ext;
+    f.noShape = g.R.fold && g.P.fold && g.I.pip + g.I.dip < 85 && g.M.pip + g.M.dip < 85;
+    f.thumbUp = f.fist && f.t.away > 0.55 && im[4][1] < im[2][1] - 0.35 * f.size;
+    f.iOnly = g.I.ext && g.M.fold && g.R.fold && g.P.fold;
+    f.iShape = g.P.ext && g.I.fold && g.M.fold && g.R.fold;
+    return f;
+  }
+
+  /* ---- check builders: each check = {l: label, ok(f), h: hint} ---- */
+  const ext = (...ks) => ({ l: cap(list(ks)) + (ks.length > 1 ? ' straight' : ' finger straight'), ok: f => ks.every(k => f.fg[k].ext),
+    h: f => { const k = ks.find(k => !f.fg[k].ext); return `Straighten your ${NAME[k]} finger`; } });
+  const fold = (...ks) => ({ l: cap(list(ks)) + ' folded down', ok: f => ks.every(k => f.fg[k].fold),
+    h: f => { const k = ks.find(k => !f.fg[k].fold); return `Fold your ${NAME[k]} finger down into your palm`; } });
+  const notExt = (...ks) => ({ l: cap(list(ks)) + ' bent', ok: f => ks.every(k => !f.fg[k].ext),
+    h: f => { const k = ks.find(k => f.fg[k].ext); return `Bend your ${NAME[k]} finger down`; } });
+  const chk = (l, ok, h) => ({ l, ok, h: () => h });
+  function list(ks) { const n = ks.map(k => NAME[k]); return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1]; }
+  function cap(s) { return s[0].toUpperCase() + s.slice(1); }
+
+  const thumbOut = chk('Thumb out to the side', f => f.t.lat < -0.3 && f.t.away > 0.7, 'Stick your thumb out, away from your hand');
+  const thumbIn = chk('Thumb tucked in', f => f.t.lat > -0.2, 'Bring your thumb in against your fingers');
+  const thumbAcross = chk('Thumb across your palm', f => f.t.lat > 0.1 && f.t.away < 1.1, 'Fold your thumb across your palm');
+  const up = chk('Pointing up', f => f.idxUp, 'Point your fingers up toward the ceiling');
+  const side = chk('Pointing sideways', f => f.idxSide && !f.idxDown, 'Turn your hand so your fingers point sideways');
+  const down = chk('Pointing down', f => f.idxDown, 'Tip your hand so your fingers point down');
+  const touch = (i, n) => chk(`Thumb touching ${n} tip`, f => f.touch(i) < 0.45, `Touch your thumb tip to your ${n} fingertip`);
+  const together = chk('Fingers together', f => f.spreadIM < 15 && !f.crossed, 'Press your fingers together');
+  const apart = chk('Fingers spread apart', f => f.spreadIM >= 15 && !f.crossed, 'Spread your fingers apart into a V');
+  const kThumb = chk('Thumb between index & middle', f => f.t.up > 1.0 && f.t.lat > -0.15 && f.t.lat < 0.5, 'Put your thumb tip up between your index and middle fingers');
+  const notK = chk('Thumb holding ring finger', f => !(f.t.up > 1.0 && f.t.lat < 0.5) && f.t.lat > 0.05, 'Rest your thumb on your ring finger, not between the two raised fingers');
+  const curved = chk('Fingers curved', f => ['I', 'M', 'R'].every(k => !f.fg[k].ext && f.fg[k].r > 1.15), 'Curve your fingers like you are holding a cup');
+  const gapC = chk('Gap between thumb & fingers', f => f.touch(8) > 0.4 && f.touch(8) < 1.6 && f.t.lat < 0.3, 'Leave an open gap between your thumb and fingertips');
+  const circleO = chk('Fingertips meet your thumb', f => f.touch(8) < 0.38 && f.touch(12) < 0.55 && (f.fg.I.r + f.fg.M.r) / 2 > 1.15, 'Bring your fingertips round to touch your thumb');
+
+  const C = {
+    A: [fold('I', 'M', 'R', 'P'), chk('Thumb up at the side', f => f.t.lat < 0.02 && f.t.up > 0.55, 'Move your thumb to the side of your fist, pointing up')],
+    B: [ext('I', 'M', 'R', 'P'), chk('Fingers together', f => f.spreadIP < 24, 'Press your fingers together'), thumbAcross],
+    C: [curved, gapC],
+    D: [ext('I'), notExt('M', 'R', 'P'), touch(12, 'middle'), up],
+    E: [notExt('I', 'M', 'R', 'P'), chk('Fingertips resting on thumb', f => f.t.lat >= 0.15 && ['I', 'M', 'R'].every(k => f.fg[k].mcp < 60) && f.up(f.w[8]) > f.t.up - 0.05 && f.fg.I.pip > 60, 'Bend just your fingertips down onto your tucked thumb')],
+    F: [touch(8, 'index'), ext('M', 'R', 'P')],
+    G: [ext('I'), fold('M', 'R', 'P'), chk('Thumb alongside index', f => f.t.lat < 0.2, 'Hold your thumb parallel to your index finger'), side],
+    H: [ext('I', 'M'), fold('R', 'P'), together, side],
+    I: [ext('P'), fold('I', 'M', 'R'), thumbIn],
+    J: [ext('P'), fold('I', 'M', 'R')],
+    K: [ext('I'), notExt('R', 'P'), chk('Middle finger out', f => !f.fg.M.fold, 'Angle your middle finger out'), kThumb, up],
+    L: [ext('I'), fold('M', 'R', 'P'), thumbOut, chk('Index pointing up', f => !f.idxDown, 'Point your index finger up')],
+    M: [fold('I', 'M', 'R', 'P'), chk('Thumb under three fingers', f => f.t.lat >= 0.62 && !f.t.over, 'Tuck your thumb under your first three fingers, near your pinky')],
+    N: [fold('I', 'M', 'R', 'P'), chk('Thumb under two fingers', f => f.t.lat >= 0.33 && f.t.lat < 0.62 && !f.t.over, 'Tuck your thumb under your index and middle fingers')],
+    O: [circleO, notExt('I', 'M', 'R', 'P')],
+    P: [ext('I'), chk('Middle finger out', f => !f.fg.M.fold, 'Angle your middle finger out'), notExt('R', 'P'), down],
+    Q: [ext('I'), fold('M', 'R', 'P'), down, chk('Thumb alongside index', f => f.t.lat < 0.2, 'Point your thumb down alongside your index finger')],
+    R: [ext('I', 'M'), fold('R', 'P'), chk('Fingers crossed', f => f.crossed, 'Cross your middle finger over your index finger')],
+    S: [fold('I', 'M', 'R', 'P'), chk('Thumb across the front', f => f.t.lat >= 0.15 && f.t.over, 'Wrap your thumb across the front of your fingers')],
+    T: [fold('I', 'M', 'R', 'P'), chk('Thumb between index & middle', f => f.t.lat >= 0.02 && f.t.lat < 0.33 && !f.t.over, 'Tuck your thumb between your index and middle fingers')],
+    U: [ext('I', 'M'), fold('R', 'P'), together, up],
+    V: [ext('I', 'M'), fold('R', 'P'), apart, notK, up],
+    W: [ext('I', 'M', 'R'), notExt('P'), chk('Thumb holding pinky', f => Math.min(f.touch(20), f.touch(19)) < 0.55, 'Hold your pinky down with your thumb')],
+    X: [chk('Index hooked', f => f.fg.I.hook && !f.fg.I.ext && f.touch(8) > 0.5, 'Raise your index finger and bend it into a hook'), fold('M', 'R', 'P')],
+    Y: [ext('P'), fold('I', 'M', 'R'), thumbOut],
+    Z: [ext('I'), fold('M', 'R', 'P')],
+    n0: [circleO, notExt('I', 'M', 'R', 'P')],
+    n1: [ext('I'), fold('M', 'R', 'P'), thumbIn, up],
+    n2: [ext('I', 'M'), fold('R', 'P'), apart, thumbIn],
+    n3: [ext('I', 'M'), fold('R', 'P'), thumbOut],
+    n4: [ext('I', 'M', 'R', 'P'), thumbAcross],
+    n5: [ext('I', 'M', 'R', 'P'), thumbOut, chk('Fingers spread', f => f.spreadIP >= 18, 'Spread your fingers wide')],
+    n6: [ext('I', 'M', 'R'), touch(20, 'pinky')],
+    n7: [ext('I', 'M', 'P'), touch(16, 'ring')],
+    n8: [ext('I', 'R', 'P'), touch(12, 'middle')],
+    n9: [ext('M', 'R', 'P'), touch(8, 'index')],
+    ily: [ext('I', 'P'), fold('M', 'R'), thumbOut],
+  };
+  // Word hand-shape checks (shown live while the motion detector watches)
+  const one = (l, fn, h) => ({ l, ok: fn, h: () => h });
+  const W = {
+    hello: [one('Flat hand', f => f.flat, 'Keep all four fingers straight and together')],
+    thanks: [one('Flat hand', f => f.flat, 'Keep all four fingers straight and together')],
+    please: [one('Flat hand', f => f.flat, 'Keep all four fingers straight and together')],
+    sorry: [one('Fist (A shape)', f => f.fist, 'Make a fist with your thumb at the side')],
+    yes: [one('Fist (S shape)', f => f.fist, 'Make a tight fist')],
+    no: [one('Index & middle with thumb', f => f.noShape, 'Hold out your index and middle fingers with your thumb, fold the rest')],
+    water: [one('W hand', f => f.wShape, 'Raise index, middle and ring fingers; hold your pinky with your thumb')],
+    eat: [one('Flat O (fingertips to thumb)', f => f.oShape, 'Bunch your fingertips together on your thumb')],
+  };
+  const TWO = { help: 1, stop: 1, more: 1, name: 1 };
+  const MOTION = { J: 1, Z: 1, hello: 1, thanks: 1, please: 1, sorry: 1, yes: 1, no: 1, water: 1, eat: 1, help: 1, stop: 1, more: 1, name: 1 };
+  const MOTION_LABEL = {
+    J: 'Draw a J with your pinky', Z: 'Draw a Z with your index finger', hello: 'Sweep outward from your forehead',
+    thanks: 'Move forward and down from your chin', please: 'Rub a circle', sorry: 'Rub a circle', yes: 'Nod your fist up and down',
+    no: 'Snap fingers to thumb twice', water: 'Tap twice', eat: 'Tap toward your mouth twice', help: 'Thumbs-up resting on flat palm',
+    stop: 'Chop down onto your palm', more: 'Tap fingertips together', name: 'Cross your H fingers',
+  };
+
+  /* ---- Motion tracking ---- */
+  const buf = [];
+  function push(t, hands) {
+    buf.push({ t, hands });
+    while (buf.length && t - buf[0].t > 2200) buf.shift();
+  }
+  function clear() { buf.length = 0; }
+  const win = (ms, n) => { const now = buf.length ? buf[buf.length - 1].t : 0; return buf.filter(e => now - e.t <= ms && e.hands.length === n); };
+  const frac = (fr, p) => fr.length ? fr.filter(p).length / fr.length : 0;
+  const range = v => v.length ? Math.max(...v) - Math.min(...v) : 0;
+  const avg = v => v.reduce((a, b) => a + b, 0) / (v.length || 1);
+  function reversals(v, amp) {
+    if (v.length < 3) return 0;
+    let dir = 0, ext = v[0], lo = v[0], hi = v[0], n = 0;
+    for (const x of v) {
+      if (dir === 0) { if (x - lo > amp) { dir = 1; ext = x; } else if (hi - x > amp) { dir = -1; ext = x; } lo = Math.min(lo, x); hi = Math.max(hi, x); }
+      else if (dir === 1) { if (x > ext) ext = x; else if (ext - x > amp) { n++; dir = -1; ext = x; } }
+      else { if (x < ext) ext = x; else if (x - ext > amp) { n++; dir = 1; ext = x; } }
+    }
+    return n;
+  }
+  function pathLen(pts) { let s = 0; for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return s; }
+  // Frames in the last `ms` where one hand holds `shape`; null unless the shape dominates and is held right now
+  function seg(ms, shape, minN = 8, th = 0.6) {
+    const fr = win(ms, 1);
+    if (fr.length < minN || frac(fr, e => e.hands[0][shape]) < th || !fr[fr.length - 1].hands[0][shape]) return null;
+    return fr.filter(e => e.hands[0][shape]);
+  }
+  const avgS = fr => avg(fr.map(e => e.hands[0].size));
+  const circle = shape => {
+    const fr = seg(1600, shape, 12); if (!fr) return false;
+    const s = avgS(fr), xs = fr.map(e => e.hands[0].c[0]), ys = fr.map(e => e.hands[0].c[1]);
+    return pathLen(fr.map(e => e.hands[0].c)) / s > 1.8 && range(xs) / s > 0.35 && range(ys) / s > 0.35 && reversals(xs, .2 * s) >= 1 && reversals(ys, .2 * s) >= 1;
+  };
+  const sorted = e => e.hands.slice().sort((a, b) => a.c[1] - b.c[1]); // top hand first
+
+  const DET = {
+    J: () => { const fr = seg(1500, 'iShape', 10, 0.7); if (!fr) return false;
+      const s = avgS(fr), tip = fr.map(e => e.hands[0].im[20]);
+      return pathLen(tip) / s > 0.7 && (Math.max(...tip.map(p => p[1])) - tip[0][1]) / s > 0.25; },
+    Z: () => { const fr = seg(2000, 'iOnly', 12, 0.7); if (!fr) return false;
+      const s = avgS(fr), tip = fr.map(e => e.hands[0].im[8]);
+      return reversals(tip.map(p => p[0]), .35 * s) >= 2 && range(tip.map(p => p[1])) / s > 0.25; },
+    hello: () => { const fr = seg(1000, 'flat'); if (!fr) return false;
+      const a = fr[0].hands[0], b = fr[fr.length - 1].hands[0], s = avgS(fr);
+      const dx = b.c[0] - a.c[0], dy = b.c[1] - a.c[1];
+      return Math.abs(dx) > 0.8 * s && Math.abs(dx) > 1.3 * Math.abs(dy) && a.c[1] < 0.6 && pathLen(fr.map(e => e.hands[0].c)) < 2.2 * Math.abs(dx); },
+    thanks: () => { const fr = seg(1000, 'flat'); if (!fr) return false;
+      const a = fr[0].hands[0], b = fr[fr.length - 1].hands[0], s = avgS(fr);
+      const dx = b.c[0] - a.c[0], dy = b.c[1] - a.c[1], grow = b.size / a.size;
+      return dy / s + 2.5 * (grow - 1) > 0.9 && Math.abs(dx) < 0.9 * s && dy > -0.2 * s; },
+    please: () => circle('flat'),
+    sorry: () => circle('fist'),
+    yes: () => { const fr = seg(1500, 'fist', 12); if (!fr) return false;
+      const s = avgS(fr), k = fr.map(e => e.hands[0].im[9]);
+      return reversals(k.map(p => p[1]), .2 * s) >= 2 && range(k.map(p => p[0])) / s < 0.3; },
+    no: () => { const fr = seg(1500, 'noShape', 10, 0.55); if (!fr) return false;
+      const d = fr.map(e => e.hands[0].touch(8)); return reversals(d, 0.18) >= 2 && Math.min(...d) < 0.4; },
+    water: () => { const fr = seg(1500, 'wShape', 10); if (!fr) return false;
+      return reversals(fr.map(e => e.hands[0].im[8][1]), .15 * avgS(fr)) >= 2; },
+    eat: () => { const fr = seg(1500, 'oShape', 10); if (!fr) return false;
+      return reversals(fr.map(e => e.hands[0].im[9][1]), .15 * avgS(fr)) >= 2; },
+    help: () => { const fr = win(700, 2); return fr.length >= 6 && frac(fr, e => { const [t, b] = sorted(e);
+      return t.thumbUp && b.flat && Math.abs(t.c[0] - b.c[0]) < 1.6 * b.size && b.c[1] - t.c[1] < 2.6 * b.size; }) >= 0.6; },
+    more: () => { const fr = win(700, 2); return fr.length >= 6 && frac(fr, e => { const [a, b] = e.hands;
+      return a.oShape && b.oShape && Math.hypot(a.im[8][0] - b.im[8][0], a.im[8][1] - b.im[8][1]) < 1.3 * avg([a.size, b.size]); }) >= 0.5; },
+    name: () => { const fr = win(700, 2); return fr.length >= 6 && frac(fr, e => { const [a, b] = e.hands; if (!a.hShape || !b.hShape) return false;
+      const s = avg([a.size, b.size]); let m = 9; for (const i of [6, 7, 8, 10, 11, 12]) for (const j of [6, 7, 8, 10, 11, 12]) m = Math.min(m, Math.hypot(a.im[i][0] - b.im[j][0], a.im[i][1] - b.im[j][1]));
+      return m < 0.45 * s; }) >= 0.5; },
+    stop: () => { const fr = win(900, 2); if (fr.length < 6 || frac(fr, e => e.hands[0].flat && e.hands[1].flat) < 0.6) return false;
+      const tops = fr.map(e => sorted(e)), s = avg(fr.map(e => e.hands[0].size));
+      const t0 = tops[0][0].c[1], t1 = tops[tops.length - 1][0].c[1], gap = tops[tops.length - 1][1].c[1] - t1;
+      return (t1 - t0) / s > 0.6 && gap < 1.6 * s; },
+  };
+
+  function still(ms = 450) {
+    const fr = win(ms, 1); if (fr.length < 5) return false;
+    const s = avg(fr.map(e => e.hands[0].size)); return pathLen(fr.map(e => e.hands[0].c)) / s < 0.45;
+  }
+
+  // Evaluate a target sign on the current hands -> {items:[{l,pass}], allPass, hint}
+  function evaluate(id, hands) {
+    const two = TWO[id];
+    let checks = C[id] || W[id] || [];
+    const items = []; let hint = '';
+    if (two) {
+      const ok = hands.length === 2;
+      items.push({ l: 'Both hands in view', pass: ok });
+      if (!ok) hint = 'Show both hands to the camera';
+    } else {
+      const f = hands[0];
+      if (!f) return { items: checks.map(c => ({ l: c.l, pass: false })), allPass: false, hint: 'Show your hand to the camera' };
+      for (const c of checks) { const pass = !!c.ok(f); items.push({ l: c.l, pass }); if (!pass && !hint) hint = c.h(f); }
+    }
+    if (MOTION[id]) {
+      const m = DET[id]();
+      items.push({ l: MOTION_LABEL[id], pass: m, motion: true });
+      if (!hint && !m) hint = MOTION_LABEL[id];
+    }
+    return { items, allPass: items.every(i => i.pass), hint };
+  }
+
+  // Pick the static sign currently shown, from a list (for translation)
+  function classify(ids, f) {
+    for (const id of ids) {
+      if (MOTION[id] || TWO[id]) continue;
+      const cs = C[id]; if (cs && cs.every(c => c.ok(f))) return id;
+    }
+    return null;
+  }
+
+  return { features, push, clear, still, evaluate, classify, DET, MOTION, TWO };
+})();
+if (typeof module !== 'undefined') module.exports = Rec;
+
+/* ===== App ===== */
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const ICON = {
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M7 12.5L10.5 16L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  todo: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--mute)" stroke-width="2.2" stroke-dasharray="3 3"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 2L15 9L22 9.5L16.5 14L18.5 21L12 17L5.5 21L7.5 14L2 9.5L9 9Z" fill="#fff"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z" fill="#fff"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 5Q9 3 12 6Q15 3 20 5V19Q15 17 12 20Q9 17 4 19Z" fill="#fff"/></svg>',
+};
+
+/* ---------- Progress store ---------- */
+const KEY = 'handtalk-v1';
+let P = { xp: 0, streak: 0, last: '', done: {}, day: '', dayXp: 0, track: 'abc' };
+try { Object.assign(P, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+function addXp(n) {
+  const t = today();
+  if (P.day !== t) { P.day = t; P.dayXp = 0; }
+  P.dayXp += n; P.xp += n;
+  if (P.last !== t) { P.streak = P.last === yesterday() ? P.streak + 1 : 1; P.last = t; }
+  save(); renderStats();
+}
+function renderStats() {
+  if (P.last !== today() && P.last !== yesterday()) P.streak = 0;
+  $('#streak').textContent = P.streak; $('#xp').textContent = P.xp;
+  const dx = P.day === today() ? P.dayXp : 0, goal = 30, pct = Math.min(1, dx / goal);
+  $('#goalTxt').textContent = `${dx} / ${goal} XP today`;
+  $('#goalRing').innerHTML = `<circle cx="27" cy="27" r="22" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="27" cy="27" r="22" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="${(138.2 * (1 - pct)).toFixed(1)}" transform="rotate(-90 27 27)"/>`;
+}
+
+/* ---------- Sound ---------- */
+let AC;
+function ding(ok = true) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime;
+    (ok ? [660, 880] : [300, 220]).forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, t + i * .09); g.gain.exponentialRampToValueAtTime(0.18, t + i * .09 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .09 + .25);
+      o.connect(g).connect(AC.destination); o.start(t + i * .09); o.stop(t + i * .09 + .3); });
+  } catch (e) {}
+}
+
+/* ---------- Camera + hand tracker ---------- */
+const Cam = (() => {
+  const el = $('#stageTpl'); el.removeAttribute('id'); el.classList.remove('hidden'); el.remove();
+  const video = el.querySelector('video'), canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const msg = el.querySelector('.msg'), tag = el.querySelector('.tag'), hold = el.querySelector('.hold'), arc = hold.querySelector('.arc');
+  let lm = null, stream = null, consumer = null, loopOn = false, lastVT = -1, state = 'off', loading = null;
+  const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
+  const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+  const say = (html) => { msg.innerHTML = html; msg.classList.toggle('hidden', !html); };
+
+  async function loadModel() {
+    if (lm) return lm;
+    if (!loading) loading = (async () => {
+      const { FilesetResolver, HandLandmarker } = await import(MP + '/vision_bundle.mjs');
+      const fs = await FilesetResolver.forVisionTasks(MP + '/wasm');
+      const opts = d => ({ baseOptions: { modelAssetPath: MODEL, delegate: d }, runningMode: 'VIDEO', numHands: 2,
+        minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+      try { lm = await HandLandmarker.createFromOptions(fs, opts('GPU')); } catch (e) { lm = await HandLandmarker.createFromOptions(fs, opts('CPU')); }
+      return lm;
+    })();
+    return loading;
+  }
+  async function start() {
+    if (state === 'on' || state === 'starting') return;
+    state = 'starting';
+    if (!navigator.mediaDevices?.getUserMedia) { state = 'fail'; say(`<div>This browser can't open the camera here.<br><small>Open the file in Chrome, Edge or Firefox, or host it on an https:// address.</small></div>`); fire('fail'); return; }
+    say('<div><div class="spin"></div>Opening your camera…</div>');
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 960 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false });
+      video.srcObject = stream; await video.play();
+    } catch (e) {
+      state = 'fail';
+      say(`<div>Camera not available.<br><small>${e && e.name === 'NotAllowedError' ? 'Allow camera access in your browser’s address bar, then try again.' : 'Check that no other app is using it.'}</small><br><button class="btn" data-retry>Try again</button></div>`);
+      msg.querySelector('[data-retry]').onclick = () => { state = 'off'; start(); };
+      fire('fail'); return;
+    }
+    say('<div><div class="spin"></div>Loading the hand tracker…<br><small>First time only, about 8 MB</small></div>');
+    try { await loadModel(); } catch (e) {
+      state = 'fail'; say('<div>Couldn’t load the hand tracker.<br><small>Check your internet connection and reload.</small></div>'); fire('fail'); return;
+    }
+    if (!stream) { state = 'off'; return; }
+    state = 'on'; say(''); fire('on');
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    if (!loopOn) { loopOn = true; requestAnimationFrame(loop); }
+  }
+  function stop() {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; video.srcObject = null; if (state !== 'fail') state = 'off'; loopOn = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height); Rec.clear();
+  }
+  let listeners = [];
+  const fire = s => listeners.forEach(f => f(s));
+  const CONN = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+  function loop() {
+    if (!loopOn) return;
+    requestAnimationFrame(loop);
+    if (!consumer || !lm || video.readyState < 2 || video.currentTime === lastVT) return;
+    lastVT = video.currentTime;
+    const now = performance.now();
+    let res; try { res = lm.detectForVideo(video, now); } catch (e) { return; }
+    const aspect = video.videoWidth / video.videoHeight;
+    const hands = (res.landmarks || []).map((l, i) => Rec.features(res.worldLandmarks[i], l, aspect, res.handedness?.[i]?.[0]?.categoryName));
+    Rec.push(now, hands);
+    let look = null;
+    if (consumer) { try { look = consumer(hands, now); } catch (e) { console.error(e); } }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const col = look === 'good' ? '#2ee88f' : look === 'try' ? '#ffb347' : '#7fb2ff';
+    for (const l of res.landmarks || []) {
+      ctx.lineWidth = Math.max(3, canvas.width / 220); ctx.strokeStyle = col; ctx.lineCap = 'round';
+      ctx.beginPath(); for (const [a, b] of CONN) { ctx.moveTo(l[a].x * canvas.width, l[a].y * canvas.height); ctx.lineTo(l[b].x * canvas.width, l[b].y * canvas.height); } ctx.stroke();
+      ctx.fillStyle = '#fff';
+      for (const p of l) { ctx.beginPath(); ctx.arc(p.x * canvas.width, p.y * canvas.height, Math.max(3, canvas.width / 260), 0, 7); ctx.fill(); }
+    }
+  }
+  return {
+    el, start, stop, get state() { return state; },
+    mount(host, fn, onFail) { host.appendChild(el); if (stream) video.play().catch(() => {}); consumer = fn; listeners = onFail ? [onFail] : []; this.tag(''); this.hold(0); start(); },
+    // Keep the camera stream open between exercises so the browser only asks once
+    unmount() { consumer = null; listeners = []; Rec.clear(); ctx.clearRect(0, 0, canvas.width, canvas.height); el.remove(); },
+    stop,
+    on(f) { listeners.push(f); }, off() { listeners = []; },
+    tag(t) { tag.textContent = t; tag.classList.toggle('hidden', !t); },
+    hold(p) { hold.classList.toggle('hidden', !p); arc.setAttribute('stroke-dashoffset', (151 * (1 - Math.min(1, p))).toFixed(1)); },
+  };
+})();
+
+/* ---------- Helpers for sign visuals ---------- */
+const TRACK_OF = id => TRACKS.find(t => t.id === S[id].track);
+const picHTML = (id, big = true) => `<div class="pic" style="--tc:${TRACK_OF(id).color}">${big && S[id].track !== 'words' ? `<span class="big">${esc(S[id].label)}</span>` : ''}${signSVG(id)}</div>`;
+
+/* ---------- Learn view ---------- */
+function heroArt() {
+  $('#heroArt').innerHTML = `<div class="ring" style="width:70%;aspect-ratio:1;left:15%;top:10%"></div><div class="ring" style="width:40%;aspect-ratio:1;left:-8%;top:-10%"></div>
+    <div class="h2">${handSVG(S.ily.draw)}</div><div class="h1">${handSVG(S.L.draw)}</div><div class="bub">I love you!</div>`;
+}
+const lessonsDone = t => t.lessons.filter(l => P.done[l.id]).length;
+function renderTracks() {
+  $('#tracks').innerHTML = TRACKS.map(t => `<button class="track" style="--tc:${t.color}" aria-pressed="${P.track === t.id}" data-t="${t.id}">
+    <span class="ic">${t.id === 'abc' ? 'Ab' : t.id === 'num' ? '12' : ICON.book}</span><h3>${esc(t.name)}</h3><small>${esc(t.blurb)}</small>
+    <div class="bar"><i style="width:${100 * lessonsDone(t) / t.lessons.length}%"></i></div></button>`).join('');
+  document.querySelectorAll('.track').forEach(b => b.onclick = () => { P.track = b.dataset.t; save(); renderTracks(); renderPath(); });
+}
+function nextLesson(t) { return t.lessons.find(l => !P.done[l.id]); }
+function renderPath() {
+  const t = TRACKS.find(x => x.id === P.track) || TRACKS[0], nx = nextLesson(t);
+  $('#path').style.setProperty('--tc', t.color);
+  $('#path').innerHTML = `<h2>${esc(t.name)}</h2><p style="margin:-14px 0 0;color:var(--mute)">${lessonsDone(t)} of ${t.lessons.length} lessons complete</p>` +
+    t.lessons.map((l, i) => {
+      const done = P.done[l.id], unlocked = i === 0 || P.done[t.lessons[i - 1].id] || done, isNext = nx && nx.id === l.id;
+      const sub = l.spell ? 'Spell with your camera' : l.review ? 'Mixed review' : l.signs.map(s => S[s].label).join(' · ');
+      return `<div class="node ${unlocked ? '' : 'locked'} ${isNext ? 'next' : ''}"><button class="dot" data-l="${l.id}" ${unlocked ? '' : 'disabled'} aria-label="${esc(l.name)}${unlocked ? '' : ' (locked)'}">${done ? ICON.star : unlocked ? (l.review ? ICON.book : ICON.play) : ICON.lock}</button>
+        <div><b>${esc(l.name)}</b><small>${esc(sub)}${done ? ' · done' : ''}</small></div></div>`;
+    }).join('');
+  document.querySelectorAll('.node .dot:not([disabled])').forEach(b => b.onclick = () => startLesson(t, t.lessons.find(l => l.id === b.dataset.l)));
+  const btn = $('#continueBtn'), cont = nx || t.lessons[0];
+  btn.textContent = lessonsDone(t) ? (nx ? `Continue: ${t.name} · ${nx.name}` : `Practise ${t.name} again`) : `Start ${t.name}`;
+  btn.onclick = () => startLesson(t, cont);
+}
+
+/* ---------- Lesson engine ---------- */
+let L = null; // current lesson state
+const trackSigns = tid => Object.keys(S).filter(k => S[k].track === tid);
+function buildExercises(track, lesson) {
+  const ex = [];
+  if (lesson.spell) {
+    const words = shuffle(lesson.spell).slice(0, 4);
+    words.forEach(w => ex.push({ type: 'spell', word: w }));
+    const pool = [...new Set(words.join('').split('').map(charToSign))];
+    shuffle(pool).slice(0, 2).forEach((s, i) => ex.splice(1 + i * 2, 0, { type: i ? 'quizImg' : 'quizName', id: s }));
+    return ex;
+  }
+  if (lesson.review) {
+    const pick = shuffle(lesson.signs).slice(0, 6);
+    pick.forEach((s, i) => { ex.push({ type: 'cam', id: s, ref: false }); if (i % 2) ex.push({ type: i % 4 === 1 ? 'quizName' : 'quizImg', id: shuffle(lesson.signs)[0] }); });
+    return ex;
+  }
+  lesson.signs.forEach(s => { ex.push({ type: 'learn', id: s }); ex.push({ type: 'cam', id: s, ref: true }); });
+  const sh = shuffle(lesson.signs);
+  ex.push({ type: 'quizName', id: sh[0] }, { type: 'quizImg', id: sh[1] }, { type: 'quizName', id: sh[2] });
+  ex.push({ type: 'cam', id: sh[3] || sh[0], ref: false }, { type: 'quizImg', id: sh[4] || sh[1] }, { type: 'cam', id: sh[1], ref: false });
+  return ex;
+}
+function startLesson(track, lesson, custom) {
+  L = { track, lesson, ex: custom || buildExercises(track, lesson), i: 0, mistakes: 0, skipped: 0, practice: !!custom };
+  L.total = L.ex.length;
+  $('#lesson').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  $('#lesson').style.setProperty('--tc', track.color);
+  showEx();
+}
+function closeLesson() {
+  if (!L) return;
+  Cam.unmount(); L = null;
+  $('#lesson').classList.add('hidden'); document.body.style.overflow = '';
+  renderTracks(); renderPath(); renderStats();
+}
+$('#quit').onclick = closeLesson;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('#modal').classList.contains('hidden')) closeModal(); else if (L) closeLesson(); }
+  if (e.key === 'Enter' && L && !$('#mainBtn').disabled && document.activeElement?.tagName !== 'BUTTON') $('#mainBtn').click();
+});
+function footer(state, html, label, onMain, opts = {}) {
+  const f = $('#lfoot'); f.className = 'lfoot ' + (state || '');
+  $('#fb').innerHTML = html || '';
+  const m = $('#mainBtn'); m.textContent = label; m.disabled = !!opts.disabled; m.className = 'btn' + (state === 'ok' ? ' okb' : state === 'bad' ? ' badb' : '');
+  m.onclick = onMain;
+  const sk = $('#skipBtn'); sk.classList.toggle('hidden', !opts.skip); sk.onclick = opts.skip || null;
+}
+function progress() { $('#lbar').style.width = (100 * L.i / L.total) + '%'; $('#lxp').textContent = L.practice ? 'Practice' : ''; }
+function nextEx() { L.i++; Cam.unmount(); showEx(); }
+function showEx() {
+  progress();
+  const e = L.ex[L.i];
+  if (!e) return finish();
+  ({ learn: exLearn, cam: exCam, quizName: exQuizName, quizImg: exQuizImg, spell: exSpell })[e.type](e);
+  $('#ex').scrollIntoView({ block: 'start' });
+}
+function exLearn(e) {
+  const s = S[e.id];
+  $('#ex').innerHTML = `<div class="kicker">New sign</div><div class="learn">${picHTML(e.id)}<div><h2>${esc(s.label)}</h2><p>${esc(s.desc)}</p>${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}</div></div>`;
+  footer('', '', 'Got it, let me try', nextEx);
+}
+function checklistHTML(items) {
+  return items.map(it => `<li class="${it.pass ? 'ok' : ''}">${it.pass ? ICON.check : ICON.todo}${esc(it.l)}</li>`).join('');
+}
+function refHTML(id, show) {
+  return show ? `${picHTML(id)}<h3 style="margin-top:8px">${esc(S[id].label)}</h3><p>${esc(S[id].desc)}</p>`
+    : `<div class="refhide"><div>Try it from memory.<br><button class="btn ghost" style="margin-top:12px" data-show>Show me how</button></div></div>`;
+}
+function exCam(e) {
+  const s = S[e.id], isMotion = Rec.MOTION[e.id];
+  $('#ex').innerHTML = `<div class="kicker">${e.ref ? 'Your turn' : 'From memory'}</div><h2>Sign “${esc(s.label)}”</h2>
+    <div class="camrow"><div><div id="camHost"></div><ul class="checks" id="cl"></ul><div class="hintline" id="hint"></div></div><div class="ref" id="ref">${refHTML(e.id, e.ref)}</div></div>`;
+  const bindShow = () => { const b = $('#ref [data-show]'); if (b) b.onclick = () => { $('#ref').innerHTML = refHTML(e.id, true); helped = true; }; };
+  let helped = e.ref, holdStart = null, done = false, lastHTML = '', lastUI = 0;
+  const t0 = performance.now();
+  bindShow();
+  const succeed = () => {
+    done = true; Cam.hold(0); Cam.tag('✓ ' + s.label); ding(true);
+    footer('ok', `<b>Nice! That’s “${esc(s.label)}”.</b>`, 'Continue', nextEx);
+  };
+  const skip = () => { L.skipped++; nextEx(); };
+  footer('', `<span style="color:var(--mute)">${isMotion ? 'Do the hand shape and the movement.' : 'Hold the sign steady for a moment.'}</span>`, 'Continue', null, { disabled: true, skip });
+  Rec.clear();
+  Cam.mount($('#camHost'), (hands, now) => {
+    if (done) return 'good';
+    let best = null;
+    const cands = Rec.TWO[e.id] || hands.length < 2 ? [hands] : hands.map(h => [h]);
+    for (const hs of cands) { const ev = Rec.evaluate(e.id, hs); const sc = ev.items.filter(i => i.pass).length; if (!best || sc > best.sc) best = { ...ev, sc }; }
+    if (best.allPass) {
+      if (isMotion) { succeed(); return 'good'; }
+      holdStart = holdStart ?? now; const p = (now - holdStart) / 600; Cam.hold(p);
+      if (p >= 1) { succeed(); return 'good'; }
+    } else { holdStart = null; Cam.hold(0); }
+    if (now - lastUI > 120) {
+      lastUI = now;
+      const html = checklistHTML(best.items); if (html !== lastHTML) { $('#cl').innerHTML = html; lastHTML = html; }
+      const stuck = now - t0 > 8000;
+      $('#hint').textContent = best.hint ? (stuck ? 'Tip: ' : '') + best.hint : (best.allPass ? 'Hold it…' : '');
+      if (stuck && !helped) { helped = true; $('#ref').innerHTML = refHTML(e.id, true); $('#hint').textContent = 'Need a hand? Compare with the picture. ' + (best.hint || ''); }
+    }
+    return best.allPass ? 'good' : best.sc ? 'try' : null;
+  }, st => { if (st === 'fail' && !done && L) fallbackSelfCheck(e); });
+}
+function fallbackSelfCheck(e) {
+  Cam.off();
+  if (!$('#ref .pic')) $('#ref').innerHTML = refHTML(e.id, true);
+  $('#hint').textContent = 'No camera? Practise in front of a mirror, then mark it done.';
+  footer('', '<span style="color:var(--mute)">Self-check mode</span>', 'I signed it', () => { ding(true); nextEx(); }, { skip: () => { L.skipped++; nextEx(); } });
+}
+function distractors(id, n = 3) { return shuffle(trackSigns(S[id].track).filter(k => k !== id && S[k].label !== S[id].label)).slice(0, n); }
+function quiz(e, optsHTML, correctId, opts) {
+  let sel = null;
+  footer('', '', 'Check', null, { disabled: true });
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if ($('#lfoot').classList.contains('ok') || $('#lfoot').classList.contains('bad')) return;
+    document.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b)); sel = b.dataset.id;
+    footer('', '', 'Check', check);
+  });
+  function check() {
+    const right = sel === correctId;
+    document.querySelectorAll('.opt').forEach(x => { if (x.dataset.id === correctId) x.classList.add('right'); else if (x.dataset.id === sel) x.classList.add('wrong'); });
+    ding(right);
+    if (right) footer('ok', '<b>Correct!</b>', 'Continue', nextEx);
+    else { L.mistakes++; L.ex.push({ ...e }); L.total++; footer('bad', `<b>Not quite.</b>The answer is “${esc(S[correctId].label)}”. You’ll see this one again.`, 'Got it', nextEx); }
+  }
+}
+function exQuizName(e) {
+  const opts = shuffle([e.id, ...distractors(e.id)]);
+  $('#ex').innerHTML = `<div class="kicker">Quiz</div><h2>Which sign is this?</h2><div class="qpic">${picHTML(e.id, false)}</div>
+    <div class="opts">${opts.map(o => `<button class="opt" data-id="${o}" aria-pressed="false">${esc(S[o].label)}</button>`).join('')}</div>`;
+  quiz(e, null, e.id);
+}
+function exQuizImg(e) {
+  const opts = shuffle([e.id, ...distractors(e.id)]);
+  $('#ex').innerHTML = `<div class="kicker">Quiz</div><h2>Which picture shows “${esc(S[e.id].label)}”?</h2>
+    <div class="opts">${opts.map(o => `<button class="opt pic4" data-id="${o}" aria-pressed="false" aria-label="Option">${signSVG(o)}</button>`).join('')}</div>`;
+  quiz(e, null, e.id);
+}
+function exSpell(e) {
+  const chars = e.word.split(''); let k = 0, holdStart = null, needChange = false, done = false, lastUI = 0, t0 = performance.now();
+  const isNum = /\d/.test(e.word);
+  const draw = () => {
+    $('#letters').innerHTML = chars.map((c, i) => `<span class="${i < k ? 'done' : i === k ? 'cur' : ''}">${esc(c)}</span>`).join('');
+    const id = charToSign(chars[Math.min(k, chars.length - 1)]);
+    $('#ref').innerHTML = showRef ? refHTML(id, true) : refHTML(id, false);
+    const b = $('#ref [data-show]'); if (b) b.onclick = () => { showRef = true; draw(); };
+  };
+  let showRef = false;
+  $('#ex').innerHTML = `<div class="kicker">${isNum ? 'Sign the number' : 'Fingerspell the word'}</div><h2>${isNum ? 'Sign' : 'Spell'} “${esc(e.word)}”</h2>
+    <div class="camrow"><div><div class="letters" id="letters"></div><div id="camHost"></div><ul class="checks" id="cl"></ul><div class="hintline" id="hint"></div></div><div class="ref" id="ref"></div></div>`;
+  draw();
+  footer('', '<span style="color:var(--mute)">Sign one character at a time. Bounce your hand slightly for repeated characters.</span>', 'Continue', null, { disabled: true, skip: () => { L.skipped++; nextEx(); } });
+  Rec.clear();
+  Cam.mount($('#camHost'), (hands, now) => {
+    if (done) return 'good';
+    const id = charToSign(chars[k]);
+    const ev = Rec.evaluate(id, hands.slice(0, 1));
+    if (needChange) { if (!ev.allPass || !Rec.still(350)) needChange = false; else { $('#hint').textContent = 'Bounce your hand for the repeated character'; return 'try'; } }
+    if (ev.allPass) {
+      holdStart = holdStart ?? now; const p = (now - holdStart) / 500; Cam.hold(p);
+      if (p >= 1) {
+        k++; holdStart = null; Cam.hold(0); ding(true); t0 = now; showRef = false;
+        if (k >= chars.length) { done = true; draw(); Cam.tag('✓ ' + e.word); footer('ok', `<b>You spelled “${esc(e.word)}”!</b>`, 'Continue', nextEx); return 'good'; }
+        needChange = chars[k] === chars[k - 1]; draw();
+      }
+    } else { holdStart = null; Cam.hold(0); }
+    if (now - lastUI > 120) {
+      lastUI = now; $('#cl').innerHTML = checklistHTML(ev.items);
+      $('#hint').textContent = ev.hint || (ev.allPass ? 'Hold it…' : '');
+      if (now - t0 > 8000 && !showRef) { showRef = true; draw(); }
+    }
+    return ev.allPass ? 'good' : 'try';
+  }, st => { if (st === 'fail' && !done && L) { Cam.off(); showRef = true; draw(); footer('', '<span style="color:var(--mute)">No camera: spell it in a mirror, then mark it done.</span>', 'I spelled it', nextEx, { skip: () => { L.skipped++; nextEx(); } }); } });
+}
+function finish() {
+  Cam.unmount();
+  const perfect = !L.mistakes && !L.skipped;
+  const xp = L.practice ? 2 : 10 + (perfect ? 5 : 0);
+  addXp(xp);
+  if (!L.practice) { P.done[L.lesson.id] = true; save(); }
+  $('#lbar').style.width = '100%';
+  $('#ex').innerHTML = `<div class="done"><svg class="medal" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="var(--gold)"/><circle cx="75" cy="75" r="52" fill="#ffd55a"/><path d="M75 38L86 62L112 64L92 81L98 107L75 93L52 107L58 81L38 64L64 62Z" fill="#fff"/></svg>
+    <h2>${L.practice ? 'Practice done!' : perfect ? 'Perfect lesson!' : 'Lesson complete!'}</h2>
+    <div class="sum"><div><b style="color:var(--gold)">+${xp}</b>XP earned</div><div><b style="color:var(--ok)">${Math.round(100 * (L.total - L.mistakes - L.skipped) / L.total)}%</b>Accuracy</div><div><b style="color:#ff8a1f">${P.streak}</b>Day streak</div></div></div>`;
+  footer('ok', '', 'Continue', closeLesson);
+}
+
+/* ---------- Translate ---------- */
+const T = { mode: 'abc', words: true, text: '', cand: null, candT: 0, last: null, lastT: 0, released: true, noHand: null, wordT: 0, lastHint: '' };
+const LET_ORDER = ['F', 'W', 'K', 'P', 'R', 'H', 'U', 'V', 'G', 'Q', 'L', 'Y', 'X', 'D', 'I', 'B', 'E', 'O', 'C', 'A', 'S', 'T', 'N', 'M'];
+const NUM_ORDER = ['n6', 'n7', 'n8', 'n9', 'n3', 'n5', 'n4', 'n2', 'n1', 'n0'];
+const WORD_DET = ['help', 'more', 'name', 'stop', 'hello', 'thanks', 'please', 'sorry', 'yes', 'no', 'water', 'eat'];
+function trRender() {
+  $('#trText').innerHTML = esc(T.text) + '<span class="caret"></span>';
+}
+function commit(str, isWord) {
+  if (isWord) { if (T.text && !/\s$/.test(T.text)) T.text += ' '; T.text += str + ' '; }
+  else T.text += str;
+  trRender(); ding(true);
+}
+function translateFrame(hands, now) {
+  if (!hands.length) {
+    T.cand = null; Cam.hold(0); $('#seeing').textContent = '–';
+    if (T.noHand == null) T.noHand = now;
+    if (now - T.noHand > 300) Rec.clear();
+    if (now - T.noHand > 1200 && T.text && !/\s$/.test(T.text)) { T.text += ' '; trRender(); }
+    T.released = true; return null;
+  }
+  T.noHand = null;
+  if (now - T.wordT > 1300) {
+    if (T.words) for (const id of WORD_DET) if ((Rec.TWO[id] ? hands.length === 2 : hands.length === 1) && Rec.DET[id]()) {
+      commit(S[id].label, true); T.wordT = now; T.cand = null; Rec.clear(); $('#seeing').textContent = S[id].label; Cam.tag(S[id].label); return 'good';
+    }
+    if (T.mode === 'abc' && hands.length === 1) {
+      for (const [m, base] of [['J', ['I']], ['Z', ['D', 'G', 'L', 'X', 'Q']]]) if (Rec.DET[m]()) {
+        if (T.last && base.includes(T.last) && now - T.lastT < 2000 && T.text.endsWith(T.last)) T.text = T.text.slice(0, -1);
+        commit(m); T.last = m; T.lastT = now; T.wordT = now; T.released = false; Rec.clear(); Cam.tag(m); return 'good';
+      }
+    }
+  }
+  if (hands.length !== 1) { $('#seeing').textContent = 'two hands'; return null; }
+  const f = hands[0];
+  let id = null;
+  if (T.words && Rec.classify(['ily'], f)) id = 'ily';
+  else id = Rec.classify(T.mode === 'abc' ? LET_ORDER : NUM_ORDER, f);
+  const still = Rec.still();
+  if (!still || id !== T.last) T.released = true;
+  if (!id) { T.cand = null; Cam.hold(0); $('#seeing').textContent = still ? '…' : 'moving'; return null; }
+  $('#seeing').textContent = S[id].label;
+  if (id !== T.cand) { T.cand = id; T.candT = now; }
+  if (!still) { T.candT = now; Cam.hold(0); return 'try'; }
+  const p = (now - T.candT) / 650;
+  if (!T.released && id === T.last) { Cam.hold(0); return 'good'; }
+  Cam.hold(p);
+  if (p >= 1) { commit(S[id].label, id === 'ily'); T.last = id; T.lastT = now; T.released = false; T.cand = null; Cam.hold(0); Cam.tag(S[id].label); return 'good'; }
+  return 'try';
+}
+function setMode(m) { T.mode = m; $('#mLet').setAttribute('aria-pressed', m === 'abc'); $('#mNum').setAttribute('aria-pressed', m === 'num'); }
+$('#mLet').onclick = () => setMode('abc'); $('#mNum').onclick = () => setMode('num');
+$('#wordsOn').onchange = e => { T.words = e.target.checked; };
+$('#aSpace').onclick = () => { T.text += ' '; trRender(); };
+$('#aDel').onclick = () => { T.text = T.text.replace(/\s+$/, '').slice(0, -1); trRender(); };
+$('#aClear').onclick = () => { T.text = ''; trRender(); };
+$('#aCopy').onclick = async () => { try { await navigator.clipboard.writeText(T.text.trim()); $('#aCopy').textContent = 'Copied'; } catch (e) { $('#aCopy').textContent = 'Copy failed'; } setTimeout(() => $('#aCopy').textContent = 'Copy', 1400); };
+$('#aSpeak').onclick = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(T.text.trim() || 'Nothing to say yet'); u.lang = 'en-US'; speechSynthesis.speak(u); } catch (e) {} };
+$('#wlist').innerHTML = ['ily', ...WORD_DET].map(id => `<span>${esc(S[id].label)}</span>`).join('');
+
+/* ---------- Signs dictionary ---------- */
+let SF = 'all';
+const FILTERS = [['all', 'All'], ['abc', 'Letters'], ['num', 'Numbers'], ['words', 'Words']];
+function renderSigns() {
+  $('#sFilter').innerHTML = FILTERS.map(([k, n]) => `<button data-f="${k}" aria-pressed="${SF === k}">${n}</button>`).join('');
+  document.querySelectorAll('#sFilter button').forEach(b => b.onclick = () => { SF = b.dataset.f; renderSigns(); });
+  const q = $('#sSearch').value.trim().toLowerCase();
+  const ids = Object.keys(S).filter(k => (SF === 'all' || S[k].track === SF) && (!q || S[k].label.toLowerCase().includes(q)));
+  $('#sGrid').innerHTML = ids.map(id => `<button class="sc" data-id="${id}">${picHTML(id, false)}<b>${esc(S[id].label)}</b></button>`).join('') ||
+    '<p style="color:var(--mute)">No signs match that search.</p>';
+  document.querySelectorAll('.sc').forEach(b => b.onclick = () => openModal(b.dataset.id));
+}
+$('#sSearch').oninput = renderSigns;
+function openModal(id) {
+  const s = S[id];
+  $('#mbox').innerHTML = `<button class="x" id="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    ${picHTML(id)}<div><div class="kicker">${esc(TRACK_OF(id).name)}</div><h2>${esc(s.label)}</h2><p style="font-size:18px">${esc(s.desc)}</p>${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}
+    <button class="btn" id="mPractice" style="margin-top:16px">Practise with camera</button></div>`;
+  $('#modal').classList.remove('hidden');
+  $('#mx').onclick = closeModal; $('#mx').focus();
+  $('#mPractice').onclick = () => { closeModal(); startLesson(TRACK_OF(id), { id: 'practice' }, [{ type: 'cam', id, ref: true }]); };
+}
+function closeModal() { $('#modal').classList.add('hidden'); }
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+
+/* ---------- Routing ---------- */
+function route() {
+  const v = (location.hash || '#learn').slice(1);
+  const view = ['learn', 'translate', 'signs'].includes(v) ? v : 'learn';
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('hidden', x.id !== 'v-' + view));
+  document.querySelectorAll('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (L) closeLesson();
+  if (view === 'translate') { Rec.clear(); Cam.mount($('#trStage'), translateFrame); trRender(); }
+  else if (Cam.el.parentNode === $('#trStage')) Cam.unmount();
+  if (view === 'signs') renderSigns();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+heroArt(); renderStats(); renderTracks(); renderPath(); route();
+// Ask for the camera once, right at the start
+Cam.start();
+}
+
+</script>
+</body>
+</html>
